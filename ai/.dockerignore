@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# never bake secrets into an image
+.env
+.env.*
+*.log

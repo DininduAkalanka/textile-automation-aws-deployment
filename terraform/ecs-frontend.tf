@@ -105,6 +105,14 @@ resource "aws_ecs_service" "frontend" {
   cluster         = aws_ecs_cluster.lab.id
   task_definition = aws_ecs_task_definition.frontend.arn
 
+  # GitHub Actions manages application task revisions.
+  # Terraform manages the underlying infrastructure.
+  lifecycle {
+    ignore_changes = [
+      task_definition
+    ]
+  }
+
   desired_count    = 1
   launch_type      = "FARGATE"
   platform_version = "1.4.0"

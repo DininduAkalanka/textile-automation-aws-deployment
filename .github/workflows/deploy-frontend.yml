@@ -1,0 +1,137 @@
+
+name: Deploy Frontend to AWS ECS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: textile-lab-frontend
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ap-southeast-1
+  ECR_REGISTRY: 589997396940.dkr.ecr.ap-southeast-1.amazonaws.com
+  ECR_REPOSITORY: textile-lab/frontend
+  ECS_CLUSTER: textile-lab-cluster
+  ECS_SERVICE: textile-lab-frontend
+  CONTAINER_NAME: frontend
+  ALB_URL: http://textile-lab-alb-612987615.ap-southeast-1.elb.amazonaws.com
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Build Docker image
+        run: |
+          IMAGE="$ECR_REGISTRY/$ECR_REPOSITORY:ci-${GITHUB_SHA:0:12}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+
+          docker build \
+            --platform linux/amd64 \
+            -f frontend/Dockerfile.lab \
+            --build-arg NEXT_PUBLIC_API_URL="$ALB_URL/api/v1" \
+            --build-arg NEXT_PUBLIC_SITE_URL="$ALB_URL" \
+            --build-arg INTERNAL_BACKEND_URL="$ALB_URL" \
+            -t "$IMAGE" \
+            frontend
+
+      - name: Authenticate with AWS using OIDC
+        uses: aws-actions/configure-aws-credentials@v6.3.1
+        with:
+          role-to-assume: arn:aws:iam::589997396940:role/textile-lab-github-actions-role
+          aws-region: ap-southeast-1
+
+      - name: Login to Amazon ECR
+        run: |
+          aws ecr get-login-password \
+            --region "$AWS_REGION" |
+          docker login \
+            --username AWS \
+            --password-stdin "$ECR_REGISTRY"
+
+      - name: Push Docker image
+        run: docker push "$IMAGE"
+
+      - name: Prepare ECS task definition
+        run: |
+          CURRENT_TASK=$(aws ecs describe-services \
+            --cluster "$ECS_CLUSTER" \
+            --services "$ECS_SERVICE" \
+            --query 'services[0].taskDefinition' \
+            --output text)
+
+          aws ecs describe-task-definition \
+            --task-definition "$CURRENT_TASK" \
+            --query taskDefinition \
+            --output json > current-task.json
+
+          jq --arg IMAGE "$IMAGE" \
+             --arg NAME "$CONTAINER_NAME" '
+            .containerDefinitions |= map(
+              if .name == $NAME
+              then .image = $IMAGE
+              else .
+              end
+            )
+            | del(
+                .taskDefinitionArn,
+                .revision,
+                .status,
+                .requiresAttributes,
+                .compatibilities,
+                .registeredAt,
+                .registeredBy,
+                .deregisteredAt
+              )
+          ' current-task.json > new-task.json
+
+      - name: Register new task definition
+        run: |
+          TASK_ARN=$(aws ecs register-task-definition \
+            --cli-input-json file://new-task.json \
+            --query 'taskDefinition.taskDefinitionArn' \
+            --output text)
+
+          echo "TASK_ARN=$TASK_ARN" >> "$GITHUB_ENV"
+
+      - name: Deploy to ECS Fargate
+        run: |
+          aws ecs update-service \
+            --cluster "$ECS_CLUSTER" \
+            --service "$ECS_SERVICE" \
+            --task-definition "$TASK_ARN" \
+            --query 'service.serviceName' \
+            --output text
+
+      - name: Wait for deployment stability
+        run: |
+          aws ecs wait services-stable \
+            --cluster "$ECS_CLUSTER" \
+            --services "$ECS_SERVICE"
+
+          ACTIVE_TASK=$(aws ecs describe-services \
+            --cluster "$ECS_CLUSTER" \
+            --services "$ECS_SERVICE" \
+            --query 'services[0].taskDefinition' \
+            --output text)
+
+          test "$ACTIVE_TASK" = "$TASK_ARN"
+
+      - name: Deployment summary
+        run: |
+          echo "Frontend deployment successful"
+          echo "Image: $IMAGE"
+          echo "Website: $ALB_URL"

@@ -1,0 +1,16 @@
+name: Repository Identity
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  repository-identity:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository identity
+        run: |
+          echo "Repository ID: ${{ github.repository_id }}"
+          echo "Owner ID: ${{ github.repository_owner_id }}"

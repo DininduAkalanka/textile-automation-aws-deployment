@@ -3,6 +3,12 @@ name: Deploy Frontend to AWS ECS
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/deploy-frontend.yml'
 
 permissions:
   id-token: write

@@ -1,7 +1,16 @@
+
 resource "aws_ecs_service" "backend" {
   name            = "textile-lab-backend"
   cluster         = aws_ecs_cluster.lab.arn
   task_definition = aws_ecs_task_definition.backend.arn
+
+  # GitHub Actions manages backend application releases.
+  # Terraform manages the underlying AWS infrastructure.
+  lifecycle {
+    ignore_changes = [
+      task_definition
+    ]
+  }
 
   desired_count    = 1
   launch_type      = "FARGATE"

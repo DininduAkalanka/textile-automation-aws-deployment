@@ -1,0 +1,40 @@
+# dependencies
+node_modules/
+
+# env files: only the template is committed
+.env
+.env.*
+!.env.example
+
+# database dumps and backups (customers' personal data)
+*.dump
+*.backup
+*.sql.gz
+
+# build
+dist/
+
+# coverage
+coverage/
+*.lcov
+
+# Prisma migrations are SOURCE, not build output — they must be committed.
+# `prisma migrate deploy` replays this folder to build the schema on every
+# environment, so a clone without it creates no tables at all. (This entry was
+# harmless while the project used `db push`; it is not any more.)
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# logs
+*.log
+npm-debug.log*
+
+# uploads
+uploads/*
+!uploads/.gitkeep

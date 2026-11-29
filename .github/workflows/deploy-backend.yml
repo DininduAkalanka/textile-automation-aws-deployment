@@ -25,12 +25,18 @@ env:
   ECS_CLUSTER: textile-lab-cluster
   ECS_SERVICE: textile-lab-backend
   CONTAINER_NAME: backend
+  AWS_PAGER: ""
 
 jobs:
   deploy:
+    name: Build and Deploy Backend
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
+
+    defaults:
+      run:
+        shell: bash
 
     steps:
       - name: Checkout source code
@@ -65,7 +71,8 @@ jobs:
             --password-stdin "$ECR_REGISTRY"
 
       - name: Push backend Docker image
-        run: docker push "$IMAGE"
+        run: |
+          docker push "$IMAGE"
 
       - name: Prepare backend task definition
         run: |
@@ -75,19 +82,28 @@ jobs:
             --query 'services[0].taskDefinition' \
             --output text)
 
+          echo "Current task definition: $CURRENT_TASK"
+          echo "PREVIOUS_TASK=$CURRENT_TASK" >> "$GITHUB_ENV"
+
           aws ecs describe-task-definition \
             --task-definition "$CURRENT_TASK" \
             --query taskDefinition \
             --output json > current-task.json
 
-          jq --arg IMAGE "$IMAGE" \
+          jq -e \
+             --arg IMAGE "$IMAGE" \
              --arg NAME "$CONTAINER_NAME" '
-            .containerDefinitions |= map(
-              if .name == $NAME
-              then .image = $IMAGE
-              else .
-              end
-            )
+            if any(.containerDefinitions[]; .name == $NAME)
+            then
+              .containerDefinitions |= map(
+                if .name == $NAME
+                then .image = $IMAGE
+                else .
+                end
+              )
+            else
+              error("Backend container name not found")
+            end
             | del(
                 .taskDefinitionArn,
                 .revision,
@@ -108,8 +124,9 @@ jobs:
             --output text)
 
           echo "TASK_ARN=$TASK_ARN" >> "$GITHUB_ENV"
+          echo "New task definition: $TASK_ARN"
 
-      - name: Deploy backend to ECS
+      - name: Deploy backend to ECS Fargate
         run: |
           aws ecs update-service \
             --cluster "$ECS_CLUSTER" \
@@ -119,21 +136,99 @@ jobs:
             --output text
 
       - name: Wait for deployment stability
+        timeout-minutes: 22
         run: |
-          aws ecs wait services-stable \
-            --cluster "$ECS_CLUSTER" \
-            --services "$ECS_SERVICE"
+          echo "Waiting for backend deployment to stabilize..."
 
-          ACTIVE_TASK=$(aws ecs describe-services \
+          DEADLINE=$((SECONDS + 1200))
+
+          while (( SECONDS < DEADLINE )); do
+
+            SERVICE_JSON=$(aws ecs describe-services \
+              --cluster "$ECS_CLUSTER" \
+              --services "$ECS_SERVICE" \
+              --query 'services[0]' \
+              --output json)
+
+            ACTIVE_TASK=$(jq -r '.taskDefinition' <<< "$SERVICE_JSON")
+            DESIRED=$(jq -r '.desiredCount' <<< "$SERVICE_JSON")
+            RUNNING=$(jq -r '.runningCount' <<< "$SERVICE_JSON")
+            PENDING=$(jq -r '.pendingCount' <<< "$SERVICE_JSON")
+            DEPLOYMENTS=$(jq -r '.deployments | length' <<< "$SERVICE_JSON")
+
+            STATE=$(jq -r \
+              --arg TASK "$TASK_ARN" \
+              '[.deployments[] |
+              select(.taskDefinition == $TASK) |
+              .rolloutState][0] // "UNKNOWN"' \
+              <<< "$SERVICE_JSON")
+
+            echo "State: $STATE | Desired: $DESIRED | Running: $RUNNING | Pending: $PENDING"
+
+            if [[ "$STATE" == "FAILED" ]]; then
+              echo "::error::ECS backend deployment failed."
+
+              jq -r '.events[0:5][] | .message' \
+                <<< "$SERVICE_JSON"
+
+              exit 1
+            fi
+
+            if [[ "$ACTIVE_TASK" != "$TASK_ARN" && "$DEPLOYMENTS" == "1" && "$STATE" == "UNKNOWN" ]]; then
+              echo "::error::Expected task revision is no longer being deployed."
+              exit 1
+            fi
+
+            if [[ "$STATE" == "COMPLETED" ]] &&
+               [[ "$ACTIVE_TASK" == "$TASK_ARN" ]] &&
+               [[ "$DESIRED" -gt 0 ]] &&
+               [[ "$RUNNING" == "$DESIRED" ]] &&
+               [[ "$PENDING" == "0" ]] &&
+               [[ "$DEPLOYMENTS" == "1" ]]; then
+
+              echo "Backend deployment completed successfully."
+              exit 0
+            fi
+
+            sleep 15
+          done
+
+          echo "::error::Backend deployment did not stabilize within 20 minutes."
+
+          aws ecs describe-services \
             --cluster "$ECS_CLUSTER" \
             --services "$ECS_SERVICE" \
-            --query 'services[0].taskDefinition' \
-            --output text)
+            --query 'services[0].events[0:5].message' \
+            --output text
 
-          test "$ACTIVE_TASK" = "$TASK_ARN"
+          exit 1
 
       - name: Deployment summary
         run: |
           echo "Backend deployment successful"
-          echo "Image: $IMAGE"
-          echo "Task definition: $TASK_ARN"
+
+          {
+            echo "## Backend Deployment Successful"
+            echo ""
+            echo "- AWS Region: $AWS_REGION"
+            echo "- ECS Cluster: $ECS_CLUSTER"
+            echo "- ECS Service: $ECS_SERVICE"
+            echo "- Docker Image: $IMAGE"
+            echo "- Previous Task: $PREVIOUS_TASK"
+            echo "- New Task: $TASK_ARN"
+            echo "- Deployment Status: Successful"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Show ECS events if deployment fails
+        if: failure() && env.TASK_ARN != ''
+        run: |
+          aws ecs describe-services \
+            --cluster "$ECS_CLUSTER" \
+            --services "$ECS_SERVICE" \
+            --query 'services[0].events[0:10].message' \
+            --output text
+
+      - name: Remove temporary task definition files
+        if: always()
+        run: |
+          rm -f current-task.json new-task.json

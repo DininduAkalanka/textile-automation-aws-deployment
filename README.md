@@ -304,20 +304,6 @@ textile-automation-aws-deployment/
 
 ---
 
-## Roadmap
-
-- [x] Terraform-managed VPC, ALB, ECS Fargate, RDS, ECR, Cloud Map and CloudWatch
-- [x] Containerized Next.js, NestJS and FastAPI services
-- [x] Keyless OIDC-based deployments for all three services
-- [x] Architecture, decision, operations and Well-Architected documentation
-- [ ] HTTPS with ACM and a custom domain
-- [ ] CloudWatch alarms, dashboards and AWS Budgets
-- [ ] Test and security gates in CI (Gitleaks, Trivy, Checkov)
-- [ ] ECS deployment circuit breaker with automatic rollback
-- [ ] Snapshot restore and disaster recovery drill
-- [ ] Private application subnets with VPC endpoints
-- [ ] Terraform modules and plan-on-pull-request
-- [ ] Kubernetes and GitOps track (Kind → EKS, Helm, Argo CD)
 
 ---
 

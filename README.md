@@ -18,7 +18,8 @@
 
 <p align="center">
   <a href="docs/architecture/aws-cloud-architecture.png">
-    <img src="docs/architecture/aws-cloud-architecture.png" alt="Textile Automation Platform — AWS Cloud Architecture and CI/CD Automation" width="100%">
+   <img width="2440" height="1231" alt="Untitled Map - Textile Automation Platform — AWS Cloud Architecture   CICD" src="https://github.com/user-attachments/assets/fd987b24-0dc2-413a-ac48-fba712dfa3bd" />
+
   </a>
 </p>
 <p align="center"><sub>AWS Cloud Architecture & CI/CD Automation — click to open full resolution</sub></p>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="820" viewBox="0 0 1480 820"><rect width="100%" height="100%" fill="#16171b"/>
+<text x="40" y="46" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" fill="#e8e8ea" font-weight="700" text-anchor="start">Keyless Deployment Authentication — GitHub OIDC with AWS STS</text>
+<text x="40" y="72" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#9aa0a8" font-weight="400" text-anchor="start">No long-lived AWS access keys are stored in GitHub. Credentials are short-lived and scoped to the deployment role.</text>
+<rect x="40" y="100" width="200" height="54" rx="8" fill="#202228" fill-opacity="1" stroke="#a77bdf" stroke-width="1.6"/>
+<text x="140.0" y="132.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#e8e8ea" font-weight="600" text-anchor="middle">GitHub Actions job</text>
+<line x1="140" y1="154" x2="140" y2="770" stroke="#9aa0a8" stroke-width="1" stroke-dasharray="4 5"/>
+<rect x="280" y="100" width="200" height="54" rx="8" fill="#202228" fill-opacity="1" stroke="#a77bdf" stroke-width="1.6"/>
+<text x="380.0" y="132.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#e8e8ea" font-weight="600" text-anchor="middle">GitHub OIDC provider</text>
+<line x1="380" y1="154" x2="380" y2="770" stroke="#9aa0a8" stroke-width="1" stroke-dasharray="4 5"/>
+<rect x="520" y="100" width="200" height="54" rx="8" fill="#202228" fill-opacity="1" stroke="#c98a2b" stroke-width="1.6"/>
+<text x="620.0" y="132.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#e8e8ea" font-weight="600" text-anchor="middle">AWS STS</text>
+<line x1="620" y1="154" x2="620" y2="770" stroke="#9aa0a8" stroke-width="1" stroke-dasharray="4 5"/>
+<rect x="760" y="100" width="200" height="54" rx="8" fill="#202228" fill-opacity="1" stroke="#c98a2b" stroke-width="1.6"/>
+<text x="860.0" y="132.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#e8e8ea" font-weight="600" text-anchor="middle">IAM role trust policy</text>
+<line x1="860" y1="154" x2="860" y2="770" stroke="#9aa0a8" stroke-width="1" stroke-dasharray="4 5"/>
+<rect x="1000" y="100" width="200" height="54" rx="8" fill="#202228" fill-opacity="1" stroke="#c98a2b" stroke-width="1.6"/>
+<text x="1100.0" y="132.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#e8e8ea" font-weight="600" text-anchor="middle">Amazon ECR</text>
+<line x1="1100" y1="154" x2="1100" y2="770" stroke="#9aa0a8" stroke-width="1" stroke-dasharray="4 5"/>
+<rect x="1240" y="100" width="200" height="54" rx="8" fill="#202228" fill-opacity="1" stroke="#c98a2b" stroke-width="1.6"/>
+<text x="1340.0" y="132.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#e8e8ea" font-weight="600" text-anchor="middle">Amazon ECS</text>
+<line x1="1340" y1="154" x2="1340" y2="770" stroke="#9aa0a8" stroke-width="1" stroke-dasharray="4 5"/>
+<defs><marker id="m93029367" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a77bdf"/></marker></defs>
+<polyline points="140,205 380,205" fill="none" stroke="#a77bdf" stroke-width="1.6" marker-end="url(#m93029367)"/>
+<rect x="146" y="181" width="346.0" height="17" rx="3" fill="#16171b" fill-opacity="0.92"/>
+<text x="150" y="194" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#e8e8ea" font-weight="500" text-anchor="start">1  Request OIDC token (permissions: id-token: write)</text>
+<defs><marker id="m31123863" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a77bdf"/></marker></defs>
+<polyline points="380,267 140,267" fill="none" stroke="#a77bdf" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#m31123863)"/>
+<rect x="146" y="243" width="385.0" height="17" rx="3" fill="#16171b" fill-opacity="0.92"/>
+<text x="150" y="256" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#e8e8ea" font-weight="500" text-anchor="start">2  Signed JWT · iss, aud=sts.amazonaws.com, sub=repo + ref</text>
+<defs><marker id="m47215281" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c98a2b"/></marker></defs>
+<polyline points="140,329 620,329" fill="none" stroke="#c98a2b" stroke-width="1.6" marker-end="url(#m47215281)"/>
+<rect x="146" y="305" width="437.0" height="17" rx="3" fill="#16171b" fill-opacity="0.92"/>
+<text x="150" y="318" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#e8e8ea" font-weight="500" text-anchor="start">3  AssumeRoleWithWebIdentity(textile-lab-github-actions-role, JWT)</text>
+<defs><marker id="m74564102" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c98a2b"/></marker></defs>
+<polyline points="620,391 860,391" fill="none" stroke="#c98a2b" stroke-width="1.6" marker-end="url(#m74564102)"/>
+<rect x="626" y="367" width="424.0" height="17" rx="3" fill="#16171b" fill-opacity="0.92"/>
+<text x="630" y="380" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#e8e8ea" font-weight="500" text-anchor="start">4  Evaluate trust: OIDC provider, aud, sub (repository / branch)</text>
+<defs><marker id="m49874467" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c98a2b"/></marker></defs>
+<polyline points="860,453 620,453" fill="none" stroke="#c98a2b" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#m49874467)"/>
+<rect x="626" y="429" width="196.5" height="17" rx="3" fill="#16171b" fill-opacity="0.92"/>
+<text x="630" y="442" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#e8e8ea" font-weight="500" text-anchor="start">5  Trust conditions satisfied</text>
+<defs><marker id="m57597837" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c98a2b"/></marker></defs>
+<polyline points="620,515 140,515" fill="none" stroke="#c98a2b" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#m57597837)"/>
+<rect x="146" y="491" width="372.0" height="17" rx="3" fill="#16171b" fill-opacity="0.92"/>
+<text x="150" y="504" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#e8e8ea" font-weight="500" text-anchor="start">6  Temporary credentials (session-scoped, auto-expiring)</text>
+<defs><marker id="m63108138" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c98a2b"/></marker></defs>
+<polyline points="140,577 1100,577" fill="none" stroke="#c98a2b" stroke-width="1.6" marker-end="url(#m63108138)"/>
+<rect x="146" y="553" width="417.5" height="17" rx="3" fill="#16171b" fill-opacity="0.92"/>
+<text x="150" y="566" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#e8e8ea" font-weight="500" text-anchor="start">7  GetAuthorizationToken → docker push ci-&lt;sha&gt;-&lt;run&gt;-&lt;attempt&gt;</text>
+<defs><marker id="m58256940" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c98a2b"/></marker></defs>
+<polyline points="140,639 1340,639" fill="none" stroke="#c98a2b" stroke-width="1.6" marker-end="url(#m58256940)"/>
+<rect x="146" y="615" width="274.5" height="17" rx="3" fill="#16171b" fill-opacity="0.92"/>
+<text x="150" y="628" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#e8e8ea" font-weight="500" text-anchor="start">8  RegisterTaskDefinition → UpdateService</text>
+<defs><marker id="m22129766" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c98a2b"/></marker></defs>
+<polyline points="1340,701 140,701" fill="none" stroke="#c98a2b" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#m22129766)"/>
+<rect x="146" y="677" width="365.5" height="17" rx="3" fill="#16171b" fill-opacity="0.92"/>
+<text x="150" y="690" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#e8e8ea" font-weight="500" text-anchor="start">9  DescribeServices → expected revision at steady state</text>
+<rect x="614" y="315" width="12" height="140" rx="2" fill="#24201a" fill-opacity="1" stroke="#c98a2b" stroke-width="1.6"/>
+<text x="40" y="798" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="start">Solid arrows are requests; dashed arrows are responses. The deployment role is separate from the ECS task execution roles that ECS uses to pull images, read secrets and write logs.</text>
+</svg>

@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1960" height="780" viewBox="0 0 1960 780"><rect width="100%" height="100%" fill="#16171b"/>
+<text x="40" y="46" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" fill="#e8e8ea" font-weight="700" text-anchor="start">Release Pipeline — GitHub Actions to Amazon ECS</text>
+<text x="40" y="72" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#9aa0a8" font-weight="400" text-anchor="start">Three independent workflows (frontend · backend · AI) share one release pattern · keyless authentication via GitHub OIDC · immutable image tags</text>
+<rect x="40" y="100" width="1880" height="330" rx="10" fill="#16171b" fill-opacity="0.0" stroke="#a77bdf" stroke-width="1.6"/>
+<text x="54" y="122" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#a77bdf" font-weight="600" text-anchor="start">GitHub · textile-automation-aws-deployment</text>
+<rect x="70" y="160" width="180" height="64" rx="8" fill="#231d2e" fill-opacity="1" stroke="#a77bdf" stroke-width="1.6"/>
+<text x="160.0" y="188.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#e8e8ea" font-weight="600" text-anchor="middle">Push to main</text>
+<text x="160.0" y="206.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="middle">path-filtered per service</text>
+<rect x="70" y="250" width="180" height="64" rx="8" fill="#231d2e" fill-opacity="1" stroke="#a77bdf" stroke-width="1.6"/>
+<text x="160.0" y="278.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#e8e8ea" font-weight="600" text-anchor="middle">workflow_dispatch</text>
+<text x="160.0" y="296.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="middle">manual run</text>
+<rect x="290" y="140" width="190" height="60" rx="8" fill="#231d2e" fill-opacity="1" stroke="#a77bdf" stroke-width="1.6"/>
+<text x="385.0" y="166.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#e8e8ea" font-weight="600" text-anchor="middle">deploy-frontend.yml</text>
+<text x="385.0" y="184.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="middle">source: frontend/</text>
+<rect x="290" y="215" width="190" height="60" rx="8" fill="#231d2e" fill-opacity="1" stroke="#a77bdf" stroke-width="1.6"/>
+<text x="385.0" y="241.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#e8e8ea" font-weight="600" text-anchor="middle">deploy-backend.yml</text>
+<text x="385.0" y="259.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="middle">source: backend/</text>
+<rect x="290" y="290" width="190" height="60" rx="8" fill="#231d2e" fill-opacity="1" stroke="#a77bdf" stroke-width="1.6"/>
+<text x="385.0" y="316.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#e8e8ea" font-weight="600" text-anchor="middle">deploy-ai.yml</text>
+<text x="385.0" y="334.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="middle">source: ai/</text>
+<defs><marker id="m17995625" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a77bdf"/></marker></defs>
+<polyline points="250,237 270,237 270,170 290,170" fill="none" stroke="#a77bdf" stroke-width="1.6" marker-end="url(#m17995625)"/>
+<defs><marker id="m41683019" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a77bdf"/></marker></defs>
+<polyline points="250,237 270,237 270,245 290,245" fill="none" stroke="#a77bdf" stroke-width="1.6" marker-end="url(#m41683019)"/>
+<defs><marker id="m43655155" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a77bdf"/></marker></defs>
+<polyline points="250,237 270,237 270,320 290,320" fill="none" stroke="#a77bdf" stroke-width="1.6" marker-end="url(#m43655155)"/>
+<line x1="250" y1="192" x2="270" y2="192" stroke="#a77bdf" stroke-width="1.6"/><line x1="250" y1="282" x2="270" y2="282" stroke="#a77bdf" stroke-width="1.6"/><line x1="270" y1="192" x2="270" y2="282" stroke="#a77bdf" stroke-width="1.6"/>
+<rect x="510" y="200" width="150" height="92" rx="8" fill="#202228" fill-opacity="1" stroke="#d4d4d8" stroke-width="1.6"/>
+<text x="585.0" y="242.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#e8e8ea" font-weight="600" text-anchor="middle">1  Build</text>
+<text x="585.0" y="260.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="middle">docker build</text>
+<rect x="674" y="200" width="150" height="92" rx="8" fill="#202228" fill-opacity="1" stroke="#d4d4d8" stroke-width="1.6"/>
+<text x="749.0" y="242.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#e8e8ea" font-weight="600" text-anchor="middle">2  Tag</text>
+<text x="749.0" y="260.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="middle">unique immutable tag</text>
+<defs><marker id="m61630722" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a77bdf"/></marker></defs>
+<polyline points="660,246.0 674,246.0" fill="none" stroke="#a77bdf" stroke-width="1.6" marker-end="url(#m61630722)"/>
+<rect x="838" y="200" width="150" height="92" rx="8" fill="#202228" fill-opacity="1" stroke="#d4d4d8" stroke-width="1.6"/>
+<text x="913.0" y="242.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#e8e8ea" font-weight="600" text-anchor="middle">3  Authenticate</text>
+<text x="913.0" y="260.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="middle">OIDC → AWS STS</text>
+<defs><marker id="m94467853" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a77bdf"/></marker></defs>
+<polyline points="824,246.0 838,246.0" fill="none" stroke="#a77bdf" stroke-width="1.6" marker-end="url(#m94467853)"/>
+<rect x="1002" y="200" width="150" height="92" rx="8" fill="#202228" fill-opacity="1" stroke="#d4d4d8" stroke-width="1.6"/>
+<text x="1077.0" y="242.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#e8e8ea" font-weight="600" text-anchor="middle">4  Push</text>
+<text x="1077.0" y="260.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="middle">image to ECR</text>
+<defs><marker id="m81139123" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a77bdf"/></marker></defs>
+<polyline points="988,246.0 1002,246.0" fill="none" stroke="#a77bdf" stroke-width="1.6" marker-end="url(#m81139123)"/>
+<rect x="1166" y="200" width="150" height="92" rx="8" fill="#202228" fill-opacity="1" stroke="#d4d4d8" stroke-width="1.6"/>
+<text x="1241.0" y="242.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#e8e8ea" font-weight="600" text-anchor="middle">5  Render</text>
+<text x="1241.0" y="260.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="middle">swap image ref</text>
+<defs><marker id="m21030396" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a77bdf"/></marker></defs>
+<polyline points="1152,246.0 1166,246.0" fill="none" stroke="#a77bdf" stroke-width="1.6" marker-end="url(#m21030396)"/>
+<rect x="1330" y="200" width="150" height="92" rx="8" fill="#202228" fill-opacity="1" stroke="#d4d4d8" stroke-width="1.6"/>
+<text x="1405.0" y="242.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#e8e8ea" font-weight="600" text-anchor="middle">6  Register</text>
+<text x="1405.0" y="260.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="middle">new revision</text>
+<defs><marker id="m33738949" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a77bdf"/></marker></defs>
+<polyline points="1316,246.0 1330,246.0" fill="none" stroke="#a77bdf" stroke-width="1.6" marker-end="url(#m33738949)"/>
+<rect x="1494" y="200" width="150" height="92" rx="8" fill="#202228" fill-opacity="1" stroke="#d4d4d8" stroke-width="1.6"/>
+<text x="1569.0" y="242.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#e8e8ea" font-weight="600" text-anchor="middle">7  Deploy</text>
+<text x="1569.0" y="260.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="middle">update ECS service</text>
+<defs><marker id="m62457340" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a77bdf"/></marker></defs>
+<polyline points="1480,246.0 1494,246.0" fill="none" stroke="#a77bdf" stroke-width="1.6" marker-end="url(#m62457340)"/>
+<rect x="1658" y="200" width="150" height="92" rx="8" fill="#202228" fill-opacity="1" stroke="#d4d4d8" stroke-width="1.6"/>
+<text x="1733.0" y="242.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#e8e8ea" font-weight="600" text-anchor="middle">8  Verify</text>
+<text x="1733.0" y="260.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="middle">steady-state check</text>
+<defs><marker id="m40988911" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a77bdf"/></marker></defs>
+<polyline points="1644,246.0 1658,246.0" fill="none" stroke="#a77bdf" stroke-width="1.6" marker-end="url(#m40988911)"/>
+<defs><marker id="m13830368" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a77bdf"/></marker></defs>
+<polyline points="480,170 495,170 495,246.0 510,246.0" fill="none" stroke="#a77bdf" stroke-width="1.6" marker-end="url(#m13830368)"/>
+<defs><marker id="m592966" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a77bdf"/></marker></defs>
+<polyline points="480,245 495,245 495,246.0 510,246.0" fill="none" stroke="#a77bdf" stroke-width="1.6" marker-end="url(#m592966)"/>
+<defs><marker id="m47389547" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a77bdf"/></marker></defs>
+<polyline points="480,320 495,320 495,246.0 510,246.0" fill="none" stroke="#a77bdf" stroke-width="1.6" marker-end="url(#m47389547)"/>
+<text x="510" y="180" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9aa0a8" font-weight="600" text-anchor="start">GitHub-hosted runner · one job per workflow run · tag format ci-&lt;commit-sha&gt;-&lt;run-id&gt;-&lt;run-attempt&gt;</text>
+<rect x="1540" y="345" width="175" height="62" rx="8" fill="#18271f" fill-opacity="1" stroke="#3fb27f" stroke-width="1.6"/>
+<text x="1627.5" y="372.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#e8e8ea" font-weight="600" text-anchor="middle">Release succeeded</text>
+<text x="1627.5" y="390.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="middle">new revision steady</text>
+<rect x="1730" y="345" width="175" height="62" rx="8" fill="#2a1b1b" fill-opacity="1" stroke="#e06c6c" stroke-width="1.6"/>
+<text x="1817.5" y="372.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#e8e8ea" font-weight="600" text-anchor="middle">Release failed</text>
+<text x="1817.5" y="390.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="middle">surface ECS events</text>
+<line x1="1733.0" y1="292" x2="1733.0" y2="320" stroke="#9aa0a8" stroke-width="1.6"/><line x1="1627" y1="320" x2="1817" y2="320" stroke="#9aa0a8" stroke-width="1.6"/>
+<defs><marker id="m91018503" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3fb27f"/></marker></defs>
+<polyline points="1627,320 1627,345" fill="none" stroke="#3fb27f" stroke-width="1.6" marker-end="url(#m91018503)"/>
+<defs><marker id="m58246286" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e06c6c"/></marker></defs>
+<polyline points="1817,320 1817,345" fill="none" stroke="#e06c6c" stroke-width="1.6" marker-end="url(#m58246286)"/>
+<rect x="40" y="480" width="1880" height="230" rx="10" fill="#16171b" fill-opacity="0.0" stroke="#c98a2b" stroke-width="1.6"/>
+<text x="54" y="502" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#c98a2b" font-weight="600" text-anchor="start">AWS · ap-southeast-1</text>
+<rect x="713.0" y="560" width="220" height="100" rx="8" fill="#24201a" fill-opacity="1" stroke="#c98a2b" stroke-width="1.6"/>
+<text x="823.0" y="606.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#e8e8ea" font-weight="600" text-anchor="middle">AWS STS</text>
+<text x="823.0" y="624.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="middle">AssumeRoleWithWebIdentity</text>
+<text x="823.0" y="639.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="middle">github-actions deployment role</text>
+<rect x="1027.0" y="560" width="220" height="100" rx="8" fill="#24201a" fill-opacity="1" stroke="#c98a2b" stroke-width="1.6"/>
+<text x="1137.0" y="606.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#e8e8ea" font-weight="600" text-anchor="middle">Amazon ECR</text>
+<text x="1137.0" y="624.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="middle">frontend · backend · ai</text>
+<text x="1137.0" y="639.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="middle">immutable tags</text>
+<rect x="1365.0" y="560" width="260" height="100" rx="8" fill="#24201a" fill-opacity="1" stroke="#c98a2b" stroke-width="1.6"/>
+<text x="1495.0" y="606.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#e8e8ea" font-weight="600" text-anchor="middle">Amazon ECS API</text>
+<text x="1495.0" y="624.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="middle">RegisterTaskDefinition</text>
+<text x="1495.0" y="639.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="middle">UpdateService · DescribeServices</text>
+<rect x="1640" y="560" width="250" height="100" rx="8" fill="#172433" fill-opacity="1" stroke="#4ca3f0" stroke-width="1.6"/>
+<text x="1765.0" y="606.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#e8e8ea" font-weight="600" text-anchor="middle">ECS services (Fargate)</text>
+<text x="1765.0" y="624.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="middle">pull new image · rolling update</text>
+<text x="1765.0" y="639.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="middle">ALB health checks</text>
+<defs><marker id="m57044990" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4ca3f0"/></marker></defs>
+<polyline points="1625.0,610 1640,610" fill="none" stroke="#4ca3f0" stroke-width="1.6" marker-end="url(#m57044990)"/>
+<defs><marker id="m49267131" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a77bdf"/></marker></defs>
+<polyline points="903.0,292 903.0,560" fill="none" stroke="#a77bdf" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#m49267131)" marker-start="url(#m49267131)"/>
+<defs><marker id="m48731481" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a77bdf"/></marker></defs>
+<polyline points="1087.0,292 1087.0,560" fill="none" stroke="#a77bdf" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#m48731481)"/>
+<defs><marker id="m87372743" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a77bdf"/></marker></defs>
+<polyline points="1405.0,292 1405.0,560" fill="none" stroke="#a77bdf" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#m87372743)"/>
+<rect x="660.6" y="448" width="234.39999999999998" height="18" rx="3" fill="#16171b"/>
+<text x="890.0" y="461" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#a77bdf" font-weight="500" text-anchor="end">OIDC token ⇄ temporary credentials</text>
+<rect x="1095.0" y="448" width="82.6" height="18" rx="3" fill="#16171b"/>
+<text x="1100.0" y="461" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#a77bdf" font-weight="500" text-anchor="start">docker push</text>
+<rect x="1413.0" y="448" width="168.39999999999998" height="18" rx="3" fill="#16171b"/>
+<text x="1418.0" y="461" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#a77bdf" font-weight="500" text-anchor="start">register · update · poll</text>
+<text x="40" y="758" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa0a8" font-weight="400" text-anchor="start">Terraform owns infrastructure; the pipeline owns the active task-definition revision. Database migrations run separately as a manual ECS task and are not part of this pipeline.</text>
+</svg>

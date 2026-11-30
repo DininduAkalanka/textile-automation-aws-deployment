@@ -43,11 +43,11 @@
 - [Security](#security)
 - [Operations](#operations)
 - [Verification](#verification)
+- [Deployment evidence](#deployment-evidence)
 - [Production readiness](#production-readiness)
 - [Repository structure](#repository-structure)
 - [Getting started](#getting-started)
 - [Documentation](#documentation)
-- [Roadmap](#roadmap)
 
 ---
 
@@ -216,6 +216,36 @@ Observed on **30 November 2026**, from the AWS console, ECS service events, Clou
 
 ---
 
+## Deployment evidence
+
+Captured from the live AWS environment on 30 November 2026. Account identifiers, ARNs, endpoints and IP addresses are redacted.
+
+| ECS services running: 3/3 active, deployments completed | Healthy load balancer target |
+| :---: | :---: |
+| <a href="docs/evidence/02-ecs-services-running.png"><img src="docs/evidence/02-ecs-services-running.png" alt="ECS services running" width="100%"></a> | <a href="docs/evidence/07-alb-frontend-target-group.png"><img src="docs/evidence/07-alb-frontend-target-group.png" alt="Healthy ALB frontend target group" width="100%"></a> |
+| **VPC: 6 subnets across 2 AZs, 3 route tiers** | **Backend target health and resource utilization** |
+| <a href="docs/evidence/08-vpc-resource-map.png"><img src="docs/evidence/08-vpc-resource-map.png" alt="VPC resource map" width="100%"></a> | <a href="docs/evidence/03-ecs-backend-health-metrics.png"><img src="docs/evidence/03-ecs-backend-health-metrics.png" alt="Backend health and metrics" width="100%"></a> |
+| **RDS PostgreSQL with Secrets Manager-managed credentials** | **GitHub OIDC identity provider for keyless CI/CD** |
+| <a href="docs/evidence/12-rds-connectivity-security.png"><img src="docs/evidence/12-rds-connectivity-security.png" alt="RDS connectivity and security" width="100%"></a> | <a href="docs/evidence/10-iam-github-oidc-provider.png"><img src="docs/evidence/10-iam-github-oidc-provider.png" alt="IAM GitHub OIDC provider" width="100%"></a> |
+
+<details>
+<summary><b>More evidence: ECS cluster, ALB, Cloud Map, RDS, backend target group</b></summary>
+<br>
+
+| ECS cluster overview | Application Load Balancer and listener |
+| :---: | :---: |
+| <img src="docs/evidence/01-ecs-cluster-overview.png" alt="ECS cluster overview" width="100%"> | <img src="docs/evidence/05-alb-details-and-listener.png" alt="ALB details and listener" width="100%"> |
+| **Backend target group** | **Cloud Map namespace and services** |
+| <img src="docs/evidence/06-alb-backend-target-group.png" alt="Backend target group" width="100%"> | <img src="docs/evidence/09-cloud-map-namespace-services.png" alt="Cloud Map namespace" width="100%"> |
+| **RDS database list** | **RDS dashboard** |
+| <img src="docs/evidence/04-rds-database-available.png" alt="RDS database available" width="100%"> | <img src="docs/evidence/11-rds-dashboard.png" alt="RDS dashboard" width="100%"> |
+
+</details>
+
+What each screenshot shows, and what was redacted: [`docs/evidence/REDACTION-NOTES.md`](docs/evidence/REDACTION-NOTES.md)
+
+---
+
 ## Production readiness
 
 The lab trades some production guarantees for low cost. The right-hand column lists what production would need. Those items are **not** implemented.
@@ -258,6 +288,7 @@ textile-automation-aws-deployment/
 │   ├── security/security-overview.md
 │   ├── operations/                Runbook, troubleshooting, teardown and recovery
 │   ├── cost/cost-management.md
+│   ├── evidence/                  Redacted AWS console screenshots
 │   ├── well-architected-review.md
 │   └── textile-aws-devops-learning-roadmap.md
 ├── SECURITY.md
@@ -300,10 +331,8 @@ textile-automation-aws-deployment/
 | [Teardown and recovery](docs/operations/teardown-and-recovery.md) | Decommissioning and rebuild |
 | [Cost management](docs/cost/cost-management.md) | Cost drivers and guardrails |
 | [Well-Architected review](docs/well-architected-review.md) | Six-pillar assessment and improvement plan |
+| [Deployment evidence](docs/evidence/REDACTION-NOTES.md) | Redacted AWS console screenshots and what each one shows |
 | [Implementation record](docs/textile-aws-devops-learning-roadmap.md) | Full phase-by-phase learning and build journal |
-
----
-
 
 ---
 

@@ -242,7 +242,6 @@ Captured from the live AWS environment on 30 November 2026. Account identifiers,
 
 </details>
 
-What each screenshot shows, and what was redacted: [`docs/evidence/REDACTION-NOTES.md`](docs/evidence/REDACTION-NOTES.md)
 
 ---
 
@@ -331,7 +330,6 @@ textile-automation-aws-deployment/
 | [Teardown and recovery](docs/operations/teardown-and-recovery.md) | Decommissioning and rebuild |
 | [Cost management](docs/cost/cost-management.md) | Cost drivers and guardrails |
 | [Well-Architected review](docs/well-architected-review.md) | Six-pillar assessment and improvement plan |
-| [Deployment evidence](docs/evidence/REDACTION-NOTES.md) | Redacted AWS console screenshots and what each one shows |
 | [Implementation record](docs/textile-aws-devops-learning-roadmap.md) | Full phase-by-phase learning and build journal |
 
 ---
